@@ -49,6 +49,10 @@ python manage.py runserver
 
 Open <http://127.0.0.1:8000/>. Create a regular user account through **Get started**, then log in to submit estimates. The Django admin is available at `/admin/`.
 
+### Render deployment
+
+The included `render.yaml` configures the correct Gunicorn WSGI module and has Render generate `DJANGO_SECRET_KEY` while disabling debug mode. Create or sync a Render Blueprint from this repository to apply it. The app also adds Render's `RENDER_EXTERNAL_HOSTNAME` to `ALLOWED_HOSTS`; for a manually configured web service, set `DJANGO_SECRET_KEY` in its Environment settings and use `gunicorn house_price_predictor.wsgi:application --bind 0.0.0.0:$PORT` as its Start Command. Do not use `config.wsgi`.
+
 ## Test
 
 ```powershell
