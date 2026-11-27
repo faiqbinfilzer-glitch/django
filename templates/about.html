@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}About the project | HOMESCOUT{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow eyebrow-dark">About the project</span><h1 class="page-title mt-2">A practical look at<br>machine learning in real estate.</h1><p class="section-subtitle mb-0">HOMESCOUT is an academic demonstration of a complete, data-driven property price prediction workflow.</p></div></section>
+<section class="section-pad pt-4"><div class="container"><div class="row g-4">
+  <div class="col-lg-7"><article class="card-surface about-copy"><span class="eyebrow eyebrow-dark">The objective</span><h2>Turn property details into an informed estimate.</h2><p>The application demonstrates how structured property information can be used to estimate a home's selling price. It accepts a property's city, area, rooms, age, parking, type, distance from the city centre and nearby facilities.</p><p>The included dataset is synthetic and generated for demonstration. It is not sourced from actual listings or transaction records, so model results should not be used for real-world buying, selling or lending decisions.</p></article></div>
+  <div class="col-lg-5"><article class="card-surface about-copy"><span class="eyebrow eyebrow-dark">Technology stack</span><h2>Built with familiar tools.</h2><div class="tech-list"><span>Python</span><span>Django</span><span>SQLite</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>Joblib</span><span>Bootstrap 5</span><span>Chart.js</span></div></article></div>
+</div><div class="row g-4 mt-1">
+  <div class="col-md-6"><article class="process-card"><span class="process-index">01</span><h3>Train & compare</h3><p>Linear Regression and Random Forest pipelines handle missing values, encode categories and are evaluated on a held-out test set using MAE, MSE, RMSE and R².</p></article></div>
+  <div class="col-md-6"><article class="process-card"><span class="process-index">02</span><h3>Estimate & explore</h3><p>The best test-set performer is saved with Joblib. Django loads that trained model to create estimates and private prediction history for each signed-in user.</p></article></div>
+</div></div></section>
+{% endblock %}

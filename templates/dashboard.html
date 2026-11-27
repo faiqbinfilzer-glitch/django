@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Dashboard | HOMESCOUT{% endblock %}
+{% block extra_head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3"><div><span class="eyebrow eyebrow-dark">Your workspace</span><h1 class="page-title mt-2">Welcome back, {{ user.first_name|default:user.username }}.</h1><p class="section-subtitle mb-0">A quick overview of your property estimates.</p></div><a class="btn btn-navy" href="{% url 'predict' %}">＋ New prediction</a></div></section>
+<section class="section-pad pt-4"><div class="container">
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><span class="stat-card-label">Total predictions</span><strong>{{ total_predictions }}</strong><small>Saved to your account</small></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><span class="stat-card-label">Average estimate</span><strong>{% if average_price %}₹{{ average_price|floatformat:0|intcomma }}{% else %}—{% endif %}</strong><small>Across your estimates</small></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card"><span class="stat-card-label">Highest estimate</span><strong>{% if highest_price %}₹{{ highest_price|floatformat:0|intcomma }}{% else %}—{% endif %}</strong><small>Your top estimate</small></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="stat-card stat-card-accent"><span class="stat-card-label">Ready for another?</span><strong>Explore</strong><a href="{% url 'predict' %}">Create an estimate →</a></div></div>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-7"><div class="card-surface chart-card"><div class="card-heading"><div><h2>Estimate activity</h2><p>Your recent predictions over time</p></div><span class="chart-mark">₹</span></div>{% if total_predictions %}<div class="chart-wrap"><canvas id="historyChart" aria-label="Chart of your prediction history"></canvas></div>{% else %}<div class="empty-state compact-empty"><span>⌂</span><h3>Your chart starts here</h3><p>Make your first prediction to see your activity.</p></div>{% endif %}</div></div>
+    <div class="col-lg-5"><div class="card-surface recent-card"><div class="card-heading"><div><h2>Recent predictions</h2><p>Your latest property estimates</p></div><a href="{% url 'history' %}">View all →</a></div>
+      {% for item in recent_predictions %}<a class="recent-row" href="{% url 'result' item.pk %}"><span class="recent-avatar">{{ item.city|slice:":1" }}</span><span class="recent-info"><b>{{ item.city }}</b><small>{{ item.area_sqft|intcomma }} sq. ft. · {{ item.created_at|date:"d M Y" }}</small></span><strong>₹{{ item.predicted_price|floatformat:0|intcomma }}</strong></a>{% empty %}<div class="empty-state compact-empty"><span>⌂</span><h3>No predictions yet</h3><p>Your estimates will appear here.</p><a href="{% url 'predict' %}">Make a prediction →</a></div>{% endfor %}
+    </div></div>
+  </div>
+</div></section>
+{% endblock %}
+{% block scripts %}{% if total_predictions %}<script>
+  const chartLabels = {{ chart_labels|safe }};
+  const chartValues = {{ chart_values|safe }};
+  new Chart(document.getElementById("historyChart"), {
+    type: "line",
+    data: { labels: chartLabels, datasets: [{ data: chartValues, borderColor: "#ee795f", backgroundColor: "rgba(238,121,95,.12)", fill: true, tension: .35, pointRadius: 3, pointBackgroundColor: "#ee795f" }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: item => " ₹" + Math.round(item.raw).toLocaleString("en-IN") } } }, scales: { y: { ticks: { callback: value => "₹" + (value / 100000).toFixed(0) + "L" }, grid: { color: "#edf0f4" } }, x: { grid: { display: false } } } }
+  });
+</script>{% endif %}{% endblock %}

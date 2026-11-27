@@ -1,0 +1,21 @@
+{
+  "dataset_type": "synthetic demonstration data",
+  "dataset_rows": 2400,
+  "training_rows": 1920,
+  "test_rows": 480,
+  "selected_model": "Random Forest Regressor",
+  "metrics": {
+    "Linear Regression": {
+      "mae": 3451515.0662397225,
+      "mse": 23820263782792.273,
+      "rmse": 4880600.760438439,
+      "r2": 0.9218255512052748
+    },
+    "Random Forest Regressor": {
+      "mae": 2293821.3471264546,
+      "mse": 11572835263034.732,
+      "rmse": 3401887.015030736,
+      "r2": 0.9620197313543836
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Prediction history | HOMESCOUT{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3"><div><span class="eyebrow eyebrow-dark">Your saved estimates</span><h1 class="page-title mt-2">Prediction history.</h1><p class="section-subtitle mb-0">Only you can see and manage these predictions.</p></div><a class="btn btn-navy" href="{% url 'predict' %}">＋ New prediction</a></div></section>
+<section class="section-pad pt-4"><div class="container">
+  <div class="card-surface table-card">
+  {% if predictions %}
+    <div class="table-responsive"><table class="table align-middle history-table"><thead><tr><th>Date & time</th><th>Location</th><th>Area</th><th>Estimated price</th><th></th></tr></thead><tbody>
+      {% for item in predictions %}<tr>
+        <td><span class="table-main">{{ item.created_at|date:"d M Y" }}</span><small class="table-sub">{{ item.created_at|date:"g:i A" }}</small></td>
+        <td><span class="location-dot"></span>{{ item.city }}</td><td>{{ item.area_sqft|intcomma }} sq. ft.</td><td class="price-cell">₹{{ item.predicted_price|floatformat:0|intcomma }}</td>
+        <td class="text-end"><a class="table-action" href="{% url 'result' item.pk %}">View</a><form method="post" action="{% url 'delete_prediction' item.pk %}" class="d-inline" data-confirm="Remove this prediction from your history?">{% csrf_token %}<button class="table-action delete-action" type="submit">Delete</button></form></td>
+      </tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}
+    <div class="empty-state"><span>⌂</span><h2>Your history is waiting.</h2><p>Once you make a prediction, it will be saved here for you.</p><a class="btn btn-navy mt-2" href="{% url 'predict' %}">Make your first estimate</a></div>
+  {% endif %}
+  </div>
+</div></section>
+{% endblock %}

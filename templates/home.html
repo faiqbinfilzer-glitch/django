@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}House Price Predictor | HOMESCOUT{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-content">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> A smarter way to explore home values</span>
+        <h1 class="hero-title mt-4">Find the value<br>behind <span>every address.</span></h1>
+        <p class="hero-copy mt-4">Get a data-informed estimate for your next move. Explore how a home's location, size and features shape its value.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-coral btn-lg" href="{% if user.is_authenticated %}{% url 'predict' %}{% else %}{% url 'register' %}{% endif %}">Predict a home price <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light btn-lg" href="{% url 'about' %}">How it works</a>
+        </div>
+        <div class="hero-note mt-4"><span class="note-check">✓</span> Built with machine learning · Free to explore</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-visual">
+          <div class="hero-image-shape">
+            <div class="window-grid"><span></span><span></span><span></span><span></span></div>
+            <div class="house-door"></div>
+          </div>
+          <div class="floating-card floating-card-top"><span class="floating-icon">⌂</span><span><b>Know your market</b><small>Location-aware estimates</small></span></div>
+          <div class="floating-card floating-card-bottom"><span class="signal-bars"><i></i><i></i><i></i><i></i></span><span><b>Model-powered</b><small>Trained on property data</small></span></div>
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="eyebrow eyebrow-dark">A clearer picture</span>
+      <h2 class="section-title mt-2">A few details. A better starting point.</h2>
+      <p class="section-subtitle">A house is more than its square footage. Our model considers the details that make a property unique.</p>
+    </div>
+    <div class="row g-4 mt-3">
+      <div class="col-md-4"><article class="feature-card"><div class="feature-icon icon-blue">⌖</div><h3>Location matters</h3><p>Explore estimates across nine major Indian cities, informed by the location you choose.</p><span class="card-foot">01 / LOCATION</span></article></div>
+      <div class="col-md-4"><article class="feature-card"><div class="feature-icon icon-coral">⌂</div><h3>Built around your home</h3><p>Include area, rooms, age, parking and property type for a more tailored estimate.</p><span class="card-foot">02 / PROPERTY</span></article></div>
+      <div class="col-md-4"><article class="feature-card"><div class="feature-icon icon-green">↗</div><h3>Understand the estimate</h3><p>Review your price-per-square-foot estimate, model details and past predictions.</p><span class="card-foot">03 / INSIGHTS</span></article></div>
+    </div>
+  </div>
+</section>
+<section class="stats-band">
+  <div class="container"><div class="row g-4 text-center">
+    <div class="col-6 col-lg-3"><div class="stat-number">2,400</div><div class="stat-label">synthetic sample homes</div></div>
+    <div class="col-6 col-lg-3"><div class="stat-number">9</div><div class="stat-label">cities represented</div></div>
+    <div class="col-6 col-lg-3"><div class="stat-number">2</div><div class="stat-label">models evaluated</div></div>
+    <div class="col-6 col-lg-3"><div class="stat-number">10</div><div class="stat-label">property signals</div></div>
+  </div></div>
+</section>
+<section class="section-pad">
+  <div class="container d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-4 mb-4">
+    <div><span class="eyebrow eyebrow-dark">Made for every move</span><h2 class="section-title mt-2 mb-0">Homes come in all shapes.</h2></div>
+    <p class="section-subtitle mb-0 text-lg-end">Try different property types and details to see how they contribute to an estimate.</p>
+  </div>
+  <div class="container"><div class="row g-4">
+    <div class="col-md-4"><article class="listing-card"><div class="listing-illustration listing-one"><span class="listing-tag">CITY LIVING</span><div class="listing-building"><i></i><i></i><i></i><i></i></div></div><div class="listing-body"><h3>City apartment</h3><p>Connected living, close to the everyday.</p><a href="{% if user.is_authenticated %}{% url 'predict' %}{% else %}{% url 'register' %}{% endif %}">Explore an estimate <span>→</span></a></div></article></div>
+    <div class="col-md-4"><article class="listing-card"><div class="listing-illustration listing-two"><span class="listing-tag">ROOM TO GROW</span><div class="listing-house"><i></i></div></div><div class="listing-body"><h3>Independent home</h3><p>More space for the moments that matter.</p><a href="{% if user.is_authenticated %}{% url 'predict' %}{% else %}{% url 'register' %}{% endif %}">Explore an estimate <span>→</span></a></div></article></div>
+    <div class="col-md-4"><article class="listing-card"><div class="listing-illustration listing-three"><span class="listing-tag">OPEN HORIZONS</span><div class="listing-house listing-villa"><i></i></div></div><div class="listing-body"><h3>Suburban villa</h3><p>A little breathing room, a lot of possibility.</p><a href="{% if user.is_authenticated %}{% url 'predict' %}{% else %}{% url 'register' %}{% endif %}">Explore an estimate <span>→</span></a></div></article></div>
+  </div></div>
+</section>
+{% endblock %}
